@@ -10,23 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ১. গিটহাব থেকে কোড ডাউনলোড (Checkout) করা
+      # ১. গিটহাব থেকে কোড ডাউনলোড করা
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # ২. Node.js সেটআপ করা
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18  # আপনার প্রোজেক্টের প্রয়োজন অনুযায়ী Node ভার্সন লিখুন
-
-      # ৩. প্রোজেক্টের ডিপেন্ডেন্সি ইনস্টল এবং বিল্ড করা
-      - name: Install Dependencies and Build
-        run: |
-          npm ci
-          npm run build
-
-      # ৪. ফায়ারবেস হোস্টিংয়ে ডেপ্লয় করা
+      # ২. সরাসরি ফায়ারবেস হোস্টিংয়ে ডেপ্লয় করা (কোনো npm বিল্ড লাগবে না)
       - name: Deploy to Firebase Hosting Live Channel
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
