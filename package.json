@@ -1,10 +1,9 @@
 {
-  "name": "shopibd",
-  "version": "1.0.0",
-  "description": "ShopiBD Web App",
-  "main": "index.js",
-  "scripts": {
-    "build": "echo 'No build step needed' && exit 0"
-  },
-  "dependencies": {}
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ]
+  }
 }
